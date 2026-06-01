@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meninges &<br>Senos Venosos 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d0d0f;--card:#18181f;--border:#2d2d3f;--pink:#f472b6;--rose:#fb7185;--light-pink:#fbb6ce;--purple:#a78bfa;--light-purple:#c4b5fd;--green:#34d399;--red:#f87171;--text:#f0e6ff;--muted:#8b8ba7}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;position:relative}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 80% 60% at 10% 20%,rgba(244,114,182,0.08) 0%,transparent 60%),radial-gradient(ellipse 60% 80% at 90% 80%,rgba(167,139,250,0.07) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 50% 50%,rgba(251,113,133,0.05) 0%,transparent 70%)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:0.025}
+@keyframes orbPulse{0%,100%{opacity:var(--op);transform:scale(1)}50%{opacity:calc(var(--op)*1.4);transform:scale(1.08)}}
+@keyframes bowFloat{0%{transform:translateY(0) rotate(var(--r0))}33%{transform:translateY(-12px) rotate(var(--r1))}66%{transform:translateY(6px) rotate(var(--r2))}100%{transform:translateY(0) rotate(var(--r0))}}
+@keyframes sparkleTwinkle{0%,100%{opacity:0;transform:scale(0.5)}50%{opacity:1;transform:scale(1)}}
+@keyframes diamondDrift{0%{transform:rotate(0deg) translateY(0)}50%{transform:rotate(180deg) translateY(-8px)}100%{transform:rotate(360deg) translateY(0)}}
+@keyframes cornerWiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes tabEmojiIdle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes tabEmojiActive{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes particleFly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--px),var(--py)) scale(0)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 8px 2px var(--gc)}50%{box-shadow:0 0 20px 6px var(--gc)}}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;animation:orbPulse var(--dur) var(--delay) ease-in-out infinite}
+.emoji-float{position:fixed;pointer-events:none;z-index:0;font-size:var(--sz);opacity:var(--op);animation:bowFloat var(--dur) var(--delay) ease-in-out infinite;user-select:none}
+.sparkle-svg{position:fixed;pointer-events:none;z-index:0;animation:sparkleTwinkle var(--dur) var(--delay) ease-in-out infinite}
+.diamond{position:fixed;pointer-events:none;z-index:0;width:8px;height:8px;background:var(--pink);opacity:0.18;transform:rotate(45deg);animation:diamondDrift var(--dur) var(--delay) ease-in-out infinite}
+.screen{display:none;position:relative;z-index:1;min-height:100vh;padding:32px 16px;animation:fadeIn 0.4s ease}
+.screen.active{display:block}
+.container{max-width:740px;margin:0 auto}
+.card-wrap{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px 36px;position:relative;overflow:hidden}
+.corner-emoji{position:absolute;top:14px;left:16px;font-size:28px;animation:cornerWiggle 2.5s ease-in-out infinite;filter:drop-shadow(0 2px 8px rgba(244,114,182,0.45));user-select:none}
+.start-title{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:900;background:linear-gradient(135deg,var(--pink),var(--rose),var(--light-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;margin:40px 0 12px}
+.deco-line{width:60px;height:3px;background:linear-gradient(90deg,var(--pink),var(--rose));border-radius:2px;margin:0 0 20px}
+.start-desc{color:#c0b0d0;font-size:1rem;line-height:1.65;margin-bottom:24px;font-weight:300}
+.pill{display:inline-block;background:rgba(244,114,182,0.1);border:1px solid rgba(244,114,182,0.3);color:var(--light-pink);border-radius:99px;padding:4px 14px;font-size:0.78rem;font-weight:500;margin:3px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;border:none;position:relative;transition:transform 0.15s,filter 0.15s}
+.btn:active{transform:scale(0.97)}
+.btn-primary{background:linear-gradient(135deg,var(--pink),var(--rose));color:#fff}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn-ghost:hover{border-color:var(--pink);color:var(--light-pink)}
+.btn-purple{background:transparent;border:1px solid rgba(167,139,250,0.4);color:var(--light-purple)}
+.progress-wrap{margin-bottom:20px}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:0.82rem;color:var(--muted)}
+.progress-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--rose));border-radius:3px;transition:width 0.5s ease}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:0.72rem;font-weight:600;margin-left:6px}
+.badge-section{background:rgba(244,114,182,0.15);color:var(--light-pink);border:1px solid rgba(244,114,182,0.3)}
+.badge-tema{background:rgba(167,139,250,0.12);color:var(--light-purple);border:1px solid rgba(167,139,250,0.25);font-size:0.75rem;margin:0 0 16px;display:inline-block;padding:4px 12px;border-radius:99px}
+.q-text{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;line-height:1.6;margin-bottom:20px}
+.vinheta{background:rgba(244,114,182,0.06);border-left:3px solid var(--pink);border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:18px;font-size:0.88rem;color:#d0b8e0;line-height:1.6}
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.option-btn{display:flex;align-items:flex-start;gap:12px;background:rgba(45,45,63,0.4);border:1px solid var(--border);border-radius:12px;padding:13px 16px;cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--text);transition:border-color 0.2s,background 0.2s;width:100%}
+.option-btn:hover:not(:disabled){border-color:var(--pink);background:rgba(244,114,182,0.06)}
+.option-btn:disabled{cursor:default}
+.option-btn.correct{border-color:var(--green);background:rgba(52,211,153,0.08);color:var(--green)}
+.option-btn.wrong{border-color:var(--red);background:rgba(248,113,113,0.08);color:var(--red)}
+.option-btn.revealed{border-color:var(--green);background:rgba(52,211,153,0.06);color:var(--green)}
+.option-letter{width:26px;height:26px;border-radius:50%;background:rgba(244,114,182,0.12);border:1px solid rgba(244,114,182,0.3);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;flex-shrink:0;color:var(--light-pink)}
+.option-btn.correct .option-letter{background:rgba(52,211,153,0.2);border-color:var(--green);color:var(--green)}
+.option-btn.wrong .option-letter{background:rgba(248,113,113,0.2);border-color:var(--red);color:var(--red)}
+.option-btn.revealed .option-letter{background:rgba(52,211,153,0.2);border-color:var(--green);color:var(--green)}
+.explanation{display:none;background:rgba(167,139,250,0.07);border:1px solid rgba(167,139,250,0.2);border-radius:12px;padding:16px;font-size:0.86rem;line-height:1.65;color:#d8cef0;animation:fadeIn 0.35s ease}
+.explanation.visible{display:block}
+.explanation strong{color:var(--light-pink)}
+.feedback-dontknow{background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.3);border-radius:10px;padding:10px 14px;font-size:0.84rem;color:var(--light-purple);margin-top:10px;display:none;animation:fadeIn 0.3s ease}
+.feedback-dontknow.visible{display:block}
+.return-pill{position:fixed;top:16px;right:16px;z-index:100;background:rgba(24,24,31,0.95);border:1px solid var(--purple);color:var(--light-purple);padding:7px 14px;border-radius:99px;font-size:0.78rem;font-weight:600;cursor:pointer;display:none;backdrop-filter:blur(8px)}
+.return-pill.visible{display:block}
+.card-shake{animation:shake 0.35s ease}
+.ring-wrap{display:flex;justify-content:center;margin:24px 0 32px}
+.ring-wrap svg{filter:drop-shadow(0 0 12px rgba(244,114,182,0.4))}
+.res-emoji{font-size:2.4rem;text-align:center;display:block;margin-bottom:8px}
+.res-title{font-family:'Playfair Display',serif;font-weight:900;font-size:1.8rem;text-align:center;background:linear-gradient(135deg,var(--pink),var(--light-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.res-sub{text-align:center;color:var(--muted);font-size:0.9rem;margin-bottom:30px}
+.tab-cards{display:flex;gap:12px;margin-bottom:24px}
+.tab-card{flex:1;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 12px;cursor:pointer;text-align:center;transition:transform 0.25s,border-color 0.25s}
+.tab-card:hover{transform:translateY(-2px)}
+.tab-card.active-tab{transform:translateY(-4px)}
+.tab-card.active-tab.tab-green{border-color:var(--green)}
+.tab-card.active-tab.tab-red{border-color:var(--red)}
+.tab-card.active-tab.tab-purple{border-color:var(--purple)}
+.tab-emoji{font-size:1.6rem;display:block;animation:tabEmojiIdle 2.5s ease-in-out infinite}
+.tab-card.active-tab .tab-emoji{animation:tabEmojiActive 0.4s ease}
+.tab-label{font-size:0.78rem;color:var(--muted);margin-top:6px;font-weight:500}
+.tab-count{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700}
+.tab-green .tab-count{color:var(--green)}
+.tab-red .tab-count{color:var(--red)}
+.tab-purple .tab-count{color:var(--purple)}
+.tab-content{display:none;animation:fadeIn 0.3s ease}
+.tab-content.active{display:block}
+.tab-top-btn{margin-bottom:16px}
+.q-item{background:rgba(45,45,63,0.3);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.q-item-header{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;cursor:pointer;font-size:0.88rem}
+.q-item-header:hover{background:rgba(244,114,182,0.04)}
+.q-item-num{font-weight:600;color:var(--light-pink);margin-right:8px;flex-shrink:0}
+.q-item-text{flex:1;line-height:1.4;color:#d0c0e0}
+.q-item-chevron{color:var(--muted);font-size:0.8rem;flex-shrink:0;transition:transform 0.2s}
+.q-item.open .q-item-chevron{transform:rotate(180deg)}
+.q-item-body{display:none;padding:0 16px 16px;border-top:1px solid var(--border)}
+.q-item.open .q-item-body{display:block}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:0.75rem;font-weight:600;margin:8px 0}
+.chip-green{background:rgba(52,211,153,0.15);color:var(--green);border:1px solid rgba(52,211,153,0.3)}
+.chip-red{background:rgba(248,113,113,0.15);color:var(--red);border:1px solid rgba(248,113,113,0.3)}
+.q-vinheta{font-size:0.82rem;color:var(--muted);margin:8px 0;padding:8px 12px;background:rgba(244,114,182,0.04);border-left:2px solid var(--pink);border-radius:0 8px 8px 0}
+.q-expl{font-size:0.84rem;line-height:1.65;color:#d0c0e0;margin:10px 0;padding:10px 14px;border-left:3px solid var(--pink);background:rgba(244,114,182,0.04);border-radius:0 8px 8px 0}
+.learn-aula{background:rgba(167,139,250,0.05);border-left:3px solid var(--purple);border-radius:0 10px 10px 0;padding:14px;margin:12px 0;font-size:0.84rem;line-height:1.7}
+.learn-aula .aula-title{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:var(--light-purple);display:block;margin-bottom:10px}
+.learn-aula ul{margin-left:16px;color:#d0c0e0}
+.learn-aula li{margin-bottom:6px}
+.learn-aula strong{color:var(--light-pink)}
+.learn-aula em{color:var(--light-purple)}
+.dica-prova{background:rgba(244,114,182,0.08);border:1px dashed rgba(244,114,182,0.35);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:0.82rem;color:var(--light-pink)}
+.slide-ref{color:var(--muted);font-size:0.78rem;margin-top:8px}
+.res-footer-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;justify-content:center}
+footer{text-align:center;padding:24px;color:var(--pink);font-family:'Playfair Display',serif;font-weight:700;font-size:13px;position:relative;z-index:1}
+</style>
+</head>
+<body>
+<button class="return-pill" id="returnPill" onclick="backToResults()">← <span id="returnPillLabel">Volver</span></button>
+<div class="screen active" id="screenStart">
+<div class="container" style="padding-top:40px">
+<div class="card-wrap">
+  <span class="corner-emoji">🪱</span>
+  <div class="start-title">Intestinos<br>Delgado & Grueso</div>
+  <div class="deco-line"></div>
+  <p class="start-desc">Quiz de Anatomía II — Duramadre, capas, prolongaciones, senos venosos (grupos, función, drenaje), irrigación e inervación meníngea. 2° semestre.</p>
+  <div><span class="pill">🫧 20 preguntas</span><span class="pill">🪷 Nivel intermediario</span><span class="pill">💉 2° semestre</span><span class="pill">✨ Con explicaciones</span></div>
+  <div style="margin-top:28px"><button class="btn btn-primary" onclick="fireParticles(this,true,'pink');startQuiz()">🎀 Comenzar Quiz</button></div>
+</div></div></div>
+<div class="screen" id="screenQuestion">
+<div class="container">
+<div class="progress-wrap">
+  <div class="progress-top"><span id="progressLabel">Pregunta 1 de 20</span><span><span class="badge badge-section" id="badgeSection">Objetiva</span></span></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:5%"></div></div>
+</div>
+<div class="card-wrap" id="questionCard">
+  <span class="corner-emoji" id="qCorner">🎀</span>
+  <div class="badge-tema" id="badgeTema"></div>
+  <div class="vinheta" id="vinheta" style="display:none"></div>
+  <div class="q-text" id="qText"></div>
+  <div class="options" id="options"></div>
+  <div class="explanation" id="explanation"></div>
+  <div class="feedback-dontknow" id="feedbackDontknow">📖 Marcada para aprender</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:space-between;align-items:center">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost" onclick="fireParticles(this,false,'white');prevQuestion()">← Anterior</button>
+      <button class="btn btn-ghost" onclick="fireParticles(this,false,'white');resetQuestion()">↺ Resetear</button>
+      <button class="btn btn-ghost" onclick="fireParticles(this,false,'white');revealAnswer()">👁 Ver respuesta</button>
+      <button class="btn btn-purple" onclick="fireParticles(this,false,'white');dontKnow()">🤍 No sé</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span id="qCounter" style="color:var(--muted);font-size:0.85rem"></span>
+      <button class="btn btn-primary" onclick="fireParticles(this,true,'pink');nextQuestion()">Siguiente →</button>
+    </div>
+  </div>
+</div></div></div>
+<div class="screen" id="screenResults">
+<div class="container">
+<div class="card-wrap" style="margin-bottom:20px">
+  <span class="corner-emoji" id="resCorner">🌸</span>
+  <div class="ring-wrap">
+    <svg width="140" height="140" viewBox="0 0 140 140">
+      <circle cx="70" cy="70" r="58" fill="none" stroke="var(--border)" stroke-width="10"/>
+      <circle id="ringCircle" cx="70" cy="70" r="58" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="364.4" transform="rotate(-90 70 70)" style="transition:stroke-dashoffset 1s ease"/>
+      <defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs>
+      <text id="ringPct" x="70" y="76" text-anchor="middle" font-family="'Playfair Display',serif" font-size="26" font-weight="900" fill="var(--text)">0%</text>
+    </svg>
+  </div>
+  <div class="res-emoji" id="resEmoji">🌸</div>
+  <div class="res-title" id="resTitle">Resultado</div>
+  <div class="res-sub" id="resSub"></div>
+  <div class="tab-cards">
+    <div class="tab-card tab-green" id="tabCardCorrect" onclick="showTab('correct',this)"><span class="tab-emoji">🌸</span><div class="tab-count" id="countCorrect">0</div><div class="tab-label">Aciertos</div></div>
+    <div class="tab-card tab-red" id="tabCardWrong" onclick="showTab('wrong',this)"><span class="tab-emoji">🫧</span><div class="tab-count" id="countWrong">0</div><div class="tab-label">Errores</div></div>
+    <div class="tab-card tab-purple" id="tabCardLearn" onclick="showTab('learn',this)"><span class="tab-emoji">📖</span><div class="tab-count" id="countLearn">0</div><div class="tab-label">Aprender</div></div>
+  </div>
+  <div class="tab-content" id="tabCorrect"><div class="tab-top-btn"><button class="btn btn-ghost" style="border-color:rgba(52,211,153,0.4);color:var(--green)" onclick="fireParticles(this,false,'white');window.scrollTo({top:0,behavior:'smooth'})">↑ Ver puntuación</button></div><div id="listCorrect"></div></div>
+  <div class="tab-content" id="tabWrong"><div class="tab-top-btn"><button class="btn btn-ghost" style="border-color:rgba(248,113,113,0.4);color:var(--red)" onclick="fireParticles(this,false,'white');window.scrollTo({top:0,behavior:'smooth'})">↑ Ver puntuación</button></div><div id="listWrong"></div></div>
+  <div class="tab-content" id="tabLearn"><div class="tab-top-btn"><button class="btn btn-ghost" style="border-color:rgba(167,139,250,0.4);color:var(--purple)" onclick="fireParticles(this,false,'white');window.scrollTo({top:0,behavior:'smooth'})">↑ Ver puntuación</button></div><div id="listLearn"></div></div>
+  <div class="res-footer-btns">
+    <button class="btn btn-ghost" onclick="fireParticles(this,false,'white');resetAll()">↺ Rehacer quiz</button>
+    <button class="btn btn-primary" onclick="fireParticles(this,true,'pink');resetAll()">🎀 Nuevo quiz</button>
+  </div>
+</div></div></div>
+<footer>By: Anatomía II 🎀</footer>
+<script>
+const ALL_QUESTIONS=[
+{tema:"Meninges — Generalidades",seccion:"Objetiva",vinheta:null,
+text:"Las meninges se disponen desde el exterior hacia el interior del cráneo en el siguiente orden:",
+options:["Piamadre, aracnoides, duramadre","Aracnoides, duramadre, piamadre","Duramadre, aracnoides, piamadre","Duramadre, piamadre, aracnoides","Piamadre, duramadre, aracnoides"],
+answer:2,explanation:"Las meninges de <strong>exterior → interior</strong>: <strong>duramadre → aracnoides → piamadre</strong>. La duramadre es la más externa y resistente. La piamadre es la más interna, íntimamente aplicada al encéfalo. Slide 3 — Clase 10."},
+{tema:"Duramadre — Capas",seccion:"Objetiva",vinheta:null,
+text:"La duramadre está constituida por dos capas. ¿Cuál es la función de la capa meníngea (interna)?",
+options:["Recubrir la cara interna de los huesos del cráneo y producir LCR","Formar los senos venosos exclusivamente, sin emitir prolongaciones","Ser una membrana fibrosa fuerte que recubre el cerebro y emite prolongaciones al interior del cráneo","Sintetizar bilis intracraneal y adherirse al periostio","Reabsorber el LCR del espacio subaracnoideo"],
+answer:2,explanation:"La <strong>capa meníngea (interna)</strong> de la duramadre es una <strong>membrana fibrosa y fuerte que recubre el cerebro</strong>. Se continúa a través del agujero magno con la duramadre de la médula espinal y <strong>emite prolongaciones</strong> hacia el interior del cráneo (hoz del cerebro, hoz del cerebelo, tienda del cerebelo, diafragma selar). Slide 6 — Clase 10."},
+{tema:"Duramadre — Capas",seccion:"Objetiva",vinheta:null,
+text:"La capa ENDÓSTICA (externa) de la duramadre:",
+options:["Es una membrana fibrosa que emite prolongaciones como la hoz del cerebro","Recubre la cara interna de los huesos del cráneo y es la más externa de las dos capas durales","Se continúa a través del agujero magno con la duramadre espinal","Forma los senos venosos y está tapizada por endotelio","Es la capa más interna, en contacto directo con el encéfalo"],
+answer:1,explanation:"La <strong>capa endóstica</strong> es la <strong>capa externa</strong> de la duramadre y <strong>recubre la cara interna de los huesos del cráneo</strong> (equivale al periostio intracraneal). La capa meníngea (interna) es la que emite prolongaciones. Slide 6 — Clase 10."},
+{tema:"Prolongaciones de la Duramadre",seccion:"Objetiva",vinheta:null,
+text:"Las prolongaciones de la capa meníngea de la duramadre hacia el interior del cráneo son:",
+options:["Hoz del cerebro, hoz del cerebelo, tienda del cerebelo y diafragma selar","Hoz del cerebro, tienda del cerebelo, tabique interventricular y diafragma selar","Hoz del cerebelo, hoz del cerebro, tienda del cerebelo y tienda de la silla turca","Hoz del cerebro, hoz del cerebelo, tabique petroso y diafragma selar","Hoz del cerebro, hoz del cerebelo, tienda del cerebelo y tentorio"],
+answer:0,explanation:"Las <strong>4 prolongaciones</strong> de la capa meníngea de la duramadre son: <strong>Hoz del cerebro, Hoz del cerebelo, Tienda del cerebelo y Diafragma selar</strong>. Forman tabiques que compartimentan la cavidad craneal. Slide 8 — Clase 10."},
+{tema:"Senos Venosos — Función",seccion:"Objetiva",vinheta:null,
+text:"Los senos venosos de la duramadre tienen como función principal:",
+options:["Producir líquido cefalorraquídeo (LCR) para el espacio subaracnoideo","Recoger sangre del cerebro desde las venas cerebrales y el LCR desde las vellosidades aracnoideas","Irrigar el encéfalo con sangre arterial oxigenada","Estabilizar el cráneo y proporcionar soporte mecánico","Comunicar el espacio subaracnoideo con los plexos coroideos"],
+answer:1,explanation:"Los senos venosos de la duramadre tienen como función principal: <strong>recoger sangre del cerebro a través de las venas cerebrales, de la órbita y el LCR desde el espacio subaracnoideo a través de las vellosidades aracnoideas</strong>. Slide 13 — Clase 10."},
+{tema:"Senos Venosos — Características",seccion:"Objetiva",vinheta:null,
+text:"Los senos venosos de la duramadre se caracterizan por:",
+options:["Estar tapizados por músculo liso y tener válvulas venosas","Estar tapizados por endotelio, tener paredes gruesas y carecer de tejido muscular","Tener paredes delgadas y ser colapsables como las venas periféricas","Carecer de endotelio y tener paredes exclusivamente fibrosas","Tener tejido muscular liso y drenar en las venas yugulares externas"],
+answer:1,explanation:"Los senos venosos: <strong>tapizados por endotelio, paredes gruesas, carentes de tejido muscular</strong>. No son colapsables. La sangre de los senos drena finalmente en las <strong>venas yugulares internas</strong>. Slide 13 — Clase 10."},
+{tema:"Grupos de Senos Venosos",seccion:"Objetiva",vinheta:null,
+text:"Los senos venosos de la duramadre se dividen en tres grupos. ¿Cuáles son?",
+options:["Anterior, medio y posterior","Superoposterior, anteroinferior y lateral","Superior, inferior y transverso","Sagital, petroso y transverso","Occipital, cavernoso y sigmoideo"],
+answer:1,explanation:"Los senos venosos se dividen en 3 grupos: <strong>Superoposterior</strong> (sagital sup., sagital inf., recto, occipitales posteriores), <strong>Anteroinferior</strong> (seno cavernoso y afluentes), <strong>Lateral</strong> (transverso y sigmoideo). Slide 15 — Clase 10."},
+{tema:"Grupo Superoposterior",seccion:"Objetiva",vinheta:null,
+text:"El grupo superoposterior de los senos venosos de la duramadre comprende:",
+options:["Seno cavernoso, seno petroso superior e inferior","Seno transverso, seno sigmoideo y seno occipital posterior","Senos sagital superior e inferior, seno recto y senos occipitales posteriores","Seno sagital superior, seno recto y seno cavernoso","Senos sagital superior, sagital inferior y seno transverso únicamente"],
+answer:2,explanation:"El <strong>grupo superoposterior</strong> comprende: <strong>seno sagital superior, seno sagital inferior, seno recto y senos occipitales posteriores</strong>. La confluencia de estos senos forma la <strong>prensa de Herófilo</strong>. Slide 15-16 — Clase 10."},
+{tema:"Prensa de Herófilo",seccion:"Objetiva",vinheta:null,
+text:"La confluencia de los senos venosos (prensa de Herófilo) es el punto donde convergen:",
+options:["El seno cavernoso, el petroso superior y el seno recto","Los senos transverso, sigmoideo y cavernoso","Los senos sagital superior, sagital inferior, recto y occipitales del grupo superoposterior","Solo los senos sagital superior y sagital inferior","Los senos transverso derecho e izquierdo únicamente"],
+answer:2,explanation:"La <strong>confluencia de los senos (prensa de Herófilo)</strong> es donde convergen los senos del grupo superoposterior: <strong>sagital superior, sagital inferior, recto y occipitales</strong>. Se ubica en la protuberancia occipital interna. Slide 17 — Clase 10."},
+{tema:"Grupo Anteroinferior",seccion:"Objetiva",vinheta:null,
+text:"¿Qué seno forma el grupo anteroinferior de los senos venosos de la duramadre?",
+options:["El seno transverso y el seno sigmoideo","El seno sagital superior y sus afluentes","El seno cavernoso con sus afluentes","El seno petroso superior solamente","El seno occipital anterior"],
+answer:2,explanation:"El <strong>grupo anteroinferior</strong> se compone del <strong>seno cavernoso con sus afluentes</strong>. El seno cavernoso recibe la vena oftálmica superior, la vena cerebral media superficial y otros afluentes. Slide 15/20 — Clase 10."},
+{tema:"Grupo Lateral",seccion:"Objetiva",vinheta:null,
+text:"El grupo lateral de los senos venosos comprende:",
+options:["Seno sagital superior y seno sagital inferior","Seno recto y senos occipitales posteriores","Seno transverso y seno sigmoideo","Seno cavernoso y seno petroso superior","Seno cavernoso y seno recto"],
+answer:2,explanation:"El <strong>grupo lateral</strong> comprende el <strong>seno transverso y el seno sigmoideo</strong>. El seno sigmoideo continúa con la vena yugular interna. Slide 15/22 — Clase 10."},
+{tema:"Irrigación de la Duramadre",seccion:"Objetiva",vinheta:null,
+text:"La arteria meníngea media se origina de:",
+options:["La arteria carótida interna, en el seno cavernoso","La arteria etmoidal anterior, rama de la arteria oftálmica","La arteria maxilar, en la fosa infratemporal; penetra por el orificio espinoso","La arteria vertebral, a nivel del agujero magno","La arteria temporal superficial, rama de la carótida externa"],
+answer:2,explanation:"La <strong>arteria meníngea media</strong> surge de la <strong>arteria maxilar</strong> en la fosa infratemporal. Penetra en la cavidad craneal por el <strong>orificio espinoso</strong> y luego se sitúa entre las capas de la duramadre. Slide 23 — Clase 10."},
+{tema:"Arterias Meníngeas",seccion:"Objetiva",vinheta:null,
+text:"Las tres arterias meníngeas que irrigan la duramadre son:",
+options:["Anterior (etmoidal anterior), media (maxilar) y posterior (vertebral)","Anterior (carótida interna), media (carótida externa) y posterior (basilar)","Anterior (etmoidal posterior), media (meníngea accesoria) y posterior (cerebelosa inf.)","Anterior (oftálmica), media (temporal superficial) y posterior (occipital)","Anterior (etmoidal anterior), media (temporal profunda) y posterior (occipital)"],
+answer:0,explanation:"Las 3 arterias meníngeas: <strong>anterior</strong> (proveniente de la arteria etmoidal anterior), <strong>media</strong> (de la arteria maxilar, entra por el orificio espinoso) y <strong>posterior</strong> (ramos de la arteria vertebral). Slide 23 — Clase 10."},
+{tema:"Inervación de la Duramadre",seccion:"Objetiva",vinheta:null,
+text:"La duramadre recibe inervación de los siguientes nervios:",
+options:["Nervio facial (VII), glosofaríngeo (IX) y los 3 primeros nervios espinales cervicales","Nervio trigémino (V), vago (X), los 3 primeros nervios espinales cervicales y el tronco simpático","Nervio óptico (II), trigémino (V) y nervios cervicales 1-6","Nervio abducens (VI), trigémino (V) y vago (X)","Nervio trigémino (V), facial (VII) y glosofaríngeo (IX)"],
+answer:1,explanation:"La duramadre recibe ramas del <strong>nervio trigémino (V)</strong>, <strong>vago (X)</strong>, los <strong>3 primeros nervios espinales cervicales</strong> y del <strong>tronco del simpático</strong>. Tiene numerosas terminaciones sensitivas sensibles al estiramiento, responsables de las cefaleas. Slide 26 — Clase 10."},
+{tema:"Inervación y Cefaleas",seccion:"Objetiva",vinheta:null,
+text:"La estimulación de las terminaciones sensitivas del trigémino POR ENCIMA del tentorio del cerebelo ocasiona:",
+options:["Dolor referido a la nuca y al cuero cabelludo posterior (área cervical)","Dolor referido al área de la piel en el MISMO lado de la cabeza","Dolor referido al área contralateral de la cabeza","Dolor referido a la mandíbula y el cuello del mismo lado","Anestesia en el hemicuerpo contrario"],
+answer:1,explanation:"La estimulación de las terminaciones sensitivas del trigémino <strong>por encima del tentorio del cerebelo</strong> ocasiona dolor referido al <strong>área de la piel en el mismo lado de la cabeza</strong>. La estimulación <strong>por debajo</strong> del tentorio → dolor en la parte trasera del cuello y cuero cabelludo. Slide 26 — Clase 10."},
+{tema:"Caso Clínico — Hematoma Epidural",seccion:"Caso Clínico",vinheta:"Un paciente de 20 años sufre traumatismo craneoencefálico en la región temporal. La TAC muestra imagen lenticular hiperdensa con pérdida de conciencia después de un intervalo lúcido.",
+text:"¿Qué arteria, por su relación con la duramadre, es la causa más probable de este hematoma?",
+options:["Arteria meníngea anterior (rama de la etmoidal)","Arteria meníngea posterior (rama de la vertebral)","Arteria meníngea media (rama de la maxilar), que cursa entre las capas de la duramadre","Arteria cerebral media, que es adyacente a la región temporal","Arteria temporal superficial, que corre sobre el hueso temporal"],
+answer:2,explanation:"El hematoma epidural temporal clásico es causado por la <strong>arteria meníngea media</strong> (rama de la arteria maxilar). Esta arteria entra por el <strong>orificio espinoso</strong> y corre <strong>entre las capas de la duramadre</strong> en la región temporal. Su lesión produce sangre entre el hueso y la duramadre → imagen lenticular. Slide 23 — Clase 10."},
+{tema:"Drenaje de los Senos Venosos",seccion:"Objetiva",vinheta:null,
+text:"¿En qué venas termina drenando la sangre de los senos venosos de la duramadre?",
+options:["En las venas yugulares externas bilateralmente","En las venas subclavias, a través de los troncos linfáticos","En las venas yugulares internas, que reciben el flujo de los senos cerebrales","En la vena cava superior, directamente sin pasar por las yugulares","En el seno sagital superior, que drena en las venas cervicales"],
+answer:2,explanation:"La sangre de los senos venosos drena finalmente en las <strong>venas yugulares internas</strong>. El seno sigmoideo continúa directamente con la vena yugular interna. Slide 13 — Clase 10."},
+{tema:"Caso Clínico — Trombosis del Seno Cavernoso",seccion:"Caso Clínico",vinheta:"Una paciente con sinusitis esfenoidal desarrolla oftalmoplegia, proptosis y quemosis. Se sospecha trombosis del seno cavernoso.",
+text:"¿A qué grupo de senos venosos pertenece el seno cavernoso y cuál es su localización?",
+options:["Grupo superoposterior; situado en la región temporal del cráneo","Grupo lateral; situado en la fosa craneal posterior","Grupo anteroinferior; el seno cavernoso forma parte de este grupo con sus afluentes","Grupo lateral; situado en la fosa craneal media a nivel del seno esfenoidal","Grupo superoposterior; situado a ambos lados de la silla turca"],
+answer:2,explanation:"El <strong>seno cavernoso</strong> pertenece al <strong>grupo anteroinferior</strong>. Está ubicado a ambos lados de la silla turca. Clínica: trombosis del seno cavernoso → parálisis de los nervios craneales III, IV, VI (oftalmoplegia) y rama oftálmica del V que pasan por sus paredes. Slide 15/20-21 — Clase 10."},
+{tema:"Función de los Senos — LCR",seccion:"Objetiva",vinheta:null,
+text:"¿Cómo se reabsorbe el LCR del espacio subaracnoideo hacia los senos venosos de la duramadre?",
+options:["A través de las células ependimarias del plexo coroideo","Directamente a través de la pared de las venas cerebrales","A través de las vellosidades aracnoideas (granulaciones de Paccioni) hacia los senos venosos","Por los espacios perivasculares de Virchow-Robin hacia las venas","Por el canal central de la médula espinal hacia la circulación venosa"],
+answer:2,explanation:"El LCR del espacio subaracnoideo es reabsorbido <strong>a través de las vellosidades aracnoideas</strong> (granulaciones de Paccioni) <strong>hacia los senos venosos de la duramadre</strong>. Las vellosidades se proyectan hacia el seno sagital superior principalmente. Slide 13 — Clase 10."},
+{tema:"Orificio Espinoso",seccion:"Objetiva",vinheta:null,
+text:"¿Por qué orificio del cráneo penetra la arteria meníngea media?",
+options:["Por el agujero oval, junto con el nervio mandibular (V3)","Por el agujero redondo, junto con el nervio maxilar (V2)","Por el orificio espinoso (foramen espinoso)","Por el agujero rasgado anterior, junto con la arteria carótida interna","Por el orificio occipital (agujero magno)"],
+answer:2,explanation:"La arteria meníngea media penetra en la cavidad craneal por el <strong>orificio espinoso (foramen espinoso)</strong>. Este orificio está ubicado en la cara inferior del ala mayor del esfenoides. Luego la arteria se sitúa entre las capas de la duramadre. Slide 23 — Clase 10."}
+];
+
+const LESSONS=[
+{title:"Meninges — Orden de las Capas",slideRef:"Slide 3, Clase 10",html:`<span class="aula-title">Meninges — De Afuera hacia Adentro</span><ul><li><strong>Duramadre</strong> (más externa, fibrosa y gruesa)</li><li><strong>Aracnoides</strong> (avascular, delgada)</li><li><strong>Piamadre</strong> (más interna, íntimamente adherida al encéfalo)</li></ul><div class="dica-prova">🎯 Mnemónico: D-A-P = Dura-Aracnoides-Piamadre (de afuera a adentro). Espacio subaracnoideo (entre aracnoides y piamadre) = donde circula el LCR.</div><div class="slide-ref">🪷 Slide 3, Clase 10</div>`},
+{title:"Capa Meníngea de la Duramadre",slideRef:"Slide 6, Clase 10",html:`<span class="aula-title">Duramadre — Capa Meníngea (Interna)</span><ul><li>Membrana fibrosa y fuerte</li><li>Recubre el cerebro</li><li>Se continúa a través del <strong>agujero magno</strong> con la duramadre de la ME</li><li>Emite las <strong>4 prolongaciones</strong> al interior del cráneo</li></ul><div class="dica-prova">🎯 La capa meníngea es la que "entra" al interior del cráneo formando tabiques. La endóstica se queda adherida al hueso (como periostio intracraneal).</div><div class="slide-ref">🪷 Slide 6, Clase 10</div>`},
+{title:"Capa Endóstica de la Duramadre",slideRef:"Slide 6, Clase 10",html:`<span class="aula-title">Duramadre — Capa Endóstica (Externa)</span><ul><li>Recubre la cara <strong>interna de los huesos del cráneo</strong></li><li>Equivale al periostio intracraneal</li><li>NO se continúa con la duramadre espinal</li></ul><div class="dica-prova">🎯 La capa ENDóstICA va pegada al ENDOSTIO del cráneo. La capa MENÍNGEA es la que forma los tabiques y se continúa con la duramadre de la médula.</div><div class="slide-ref">🪷 Slide 6, Clase 10</div>`},
+{title:"4 Prolongaciones de la Duramadre",slideRef:"Slide 8, Clase 10",html:`<span class="aula-title">Prolongaciones de la Duramadre</span><ul><li><strong>Hoz del cerebro:</strong> entre los hemisferios cerebrales</li><li><strong>Hoz del cerebelo:</strong> entre los hemisferios cerebelosos</li><li><strong>Tienda del cerebelo</strong> (tentorio): entre cerebro y cerebelo</li><li><strong>Diafragma selar:</strong> sobre la silla turca (hipófisis)</li></ul><div class="dica-prova">🎯 Las 4 prolongaciones (tabiques) compartimentan el cráneo. Clínica: herniación transtentorial → presión en el mesencéfalo → midriasis (pupila dilatada) y alteración de conciencia.</div><div class="slide-ref">🪷 Slide 8, Clase 10</div>`},
+{title:"Función de los Senos Venosos",slideRef:"Slide 13, Clase 10",html:`<span class="aula-title">Senos Venosos — Función</span><ul><li>Recoger sangre del cerebro → venas cerebrales</li><li>Recoger sangre de la órbita</li><li>Reabsorber el LCR del espacio subaracnoideo → vellosidades aracnoideas</li><li>Drenar todo en las venas yugulares internas</li></ul><div class="dica-prova">🎯 Los senos son canales venosos sin válvulas. El sangrado en ellos es difícil de controlar quirúrgicamente. La trombosis de los senos → hipertensión intracraneal.</div><div class="slide-ref">🪷 Slide 13, Clase 10</div>`},
+{title:"Características de los Senos Venosos",slideRef:"Slide 13, Clase 10",html:`<span class="aula-title">Senos Venosos — Histología</span><ul><li>Tapizados por <strong>endotelio</strong></li><li>Paredes <strong>gruesas</strong></li><li>Carentes de <strong>tejido muscular</strong> (no se contraen)</li><li>No son colapsables</li><li>Drenan en yugulares internas</li></ul><div class="dica-prova">🎯 Sin tejido muscular = no se contraen. Por eso el sangrado de los senos es venoso pero bajo presión constante (no se autocomprimen como las venas periféricas).</div><div class="slide-ref">🪷 Slide 13, Clase 10</div>`},
+{title:"3 Grupos de Senos Venosos",slideRef:"Slide 15, Clase 10",html:`<span class="aula-title">Grupos de Senos Venosos</span><ul><li><strong>Superoposterior:</strong> sagital sup., sagital inf., seno recto, occipitales posteriores</li><li><strong>Anteroinferior:</strong> seno cavernoso + afluentes</li><li><strong>Lateral:</strong> transverso + sigmoideo</li></ul><div class="dica-prova">🎯 Mnemónico: SAL = Superoposterior, Anteroinferior, Lateral. El lateral drena en la yugular interna. El superoposterior converge en la prensa de Herófilo.</div><div class="slide-ref">🪷 Slide 15, Clase 10</div>`},
+{title:"Grupo Superoposterior",slideRef:"Slides 15-16, Clase 10",html:`<span class="aula-title">Grupo Superoposterior</span><ul><li>Seno sagital superior (en el borde de la hoz del cerebro)</li><li>Seno sagital inferior (en el borde libre de la hoz)</li><li>Seno recto (unión hoz del cerebro + tienda del cerebelo)</li><li>Senos occipitales posteriores</li></ul><div class="dica-prova">🎯 El seno sagital SUPERIOR es el principal. Las granulaciones de Paccioni (vellosidades aracnoideas) se proyectan hacia él → ahí se reabsorbe el LCR.</div><div class="slide-ref">🪷 Slides 15-16, Clase 10</div>`},
+{title:"Prensa de Herófilo",slideRef:"Slide 17, Clase 10",html:`<span class="aula-title">Confluencia de los Senos — Prensa de Herófilo</span><ul><li>Confluyen: sagital superior + sagital inferior + recto + occipitales</li><li>Ubicación: protuberancia occipital interna</li><li>A partir de aquí → senos transversos → senos sigmoideos → yugulares internas</li></ul><div class="dica-prova">🎯 La prensa de Herófilo es el "gran colector" venoso intracraneal. Desde aquí, la sangre va a los senos transversos (grupo lateral) y finalmente a las yugulares internas.</div><div class="slide-ref">🪷 Slide 17, Clase 10</div>`},
+{title:"Seno Cavernoso — Grupo Anteroinferior",slideRef:"Slides 15, 20-21, Clase 10",html:`<span class="aula-title">Seno Cavernoso</span><ul><li>Grupo <strong>anteroinferior</strong></li><li>A ambos lados de la silla turca</li><li>Contiene: nervios craneales III, IV, VI + rama oftálmica del V (V1) + carótida interna</li><li>Clínica: trombosis → oftalmoplegia + proptosis</li></ul><div class="dica-prova">🎯 El seno cavernoso tiene por DENTRO a la arteria carótida interna y por sus PAREDES a los nervios III, IV, VI y V1. Trombosis → síndrome del seno cavernoso (oftalmoplegia + dolor orbitario).</div><div class="slide-ref">🪷 Slides 20-21, Clase 10</div>`},
+{title:"Grupo Lateral — Transverso y Sigmoideo",slideRef:"Slide 22, Clase 10",html:`<span class="aula-title">Grupo Lateral</span><ul><li><strong>Seno transverso:</strong> recibe de la prensa de Herófilo</li><li><strong>Seno sigmoideo:</strong> continuación del transverso → desemboca en la <em>vena yugular interna</em></li></ul><div class="dica-prova">🎯 El seno sigmoideo = continuación del transverso. Al salir del cráneo por el agujero yugular → se convierte en la vena yugular interna. Flujo: Prensa de Herófilo → transverso → sigmoideo → yugular interna.</div><div class="slide-ref">🪷 Slide 22, Clase 10</div>`},
+{title:"Arteria Meníngea Media",slideRef:"Slide 23, Clase 10",html:`<span class="aula-title">Arteria Meníngea Media</span><ul><li>Rama de la <strong>arteria maxilar</strong></li><li>Entra por el <strong>orificio espinoso</strong> (foramen espinoso)</li><li>Se sitúa <strong>entre las capas de la duramadre</strong></li><li>Clínica: su lesión → hematoma EPIDURAL (extradural)</li></ul><div class="dica-prova">🎯 Hematoma epidural = sangre entre el hueso y la duramadre. Causa: fractura temporal + lesión de la A. meníngea media. TAC: imagen LENTICULAR. Intervalo lúcido característico.</div><div class="slide-ref">🪷 Slide 23, Clase 10</div>`},
+{title:"3 Arterias Meníngeas",slideRef:"Slide 23, Clase 10",html:`<span class="aula-title">Irrigación de la Duramadre</span><ul><li><strong>Anterior:</strong> arteria etmoidal anterior (rama de la oftálmica)</li><li><strong>Media:</strong> arteria maxilar → entra por el orificio espinoso → entre capas durales</li><li><strong>Posterior:</strong> ramos de la arteria vertebral</li></ul><div class="dica-prova">🎯 La más clínicamente importante = MEDIA (por el hematoma epidural). La más pequeña = ANTERIOR. La posterior irriga la fosa craneal posterior.</div><div class="slide-ref">🪷 Slide 23, Clase 10</div>`},
+{title:"Inervación de la Duramadre",slideRef:"Slide 26, Clase 10",html:`<span class="aula-title">Inervación Dural</span><ul><li>Nervio <strong>trigémino</strong> (V)</li><li>Nervio <strong>vago</strong> (X)</li><li>3 primeros <strong>nervios espinales cervicales</strong></li><li>Tronco del <strong>simpático</strong></li><li>Terminaciones sensibles al estiramiento → <strong>cefaleas</strong></li></ul><div class="dica-prova">🎯 La duramadre tiene dolor (por el trigémino y cervicales). El encéfalo en sí NO tiene dolor. Por eso la neurocirugía puede hacerse con el paciente despierto (con anestesia local del cuero cabelludo y la duramadre).</div><div class="slide-ref">🪷 Slide 26, Clase 10</div>`},
+{title:"Dolor por Estiramiento Dural",slideRef:"Slide 26, Clase 10",html:`<span class="aula-title">Cefaleas y Duramadre</span><ul><li>Terminaciones sensitivas sensibles al <strong>estiramiento</strong></li><li>Por encima del tentorio → dolor referido al <strong>mismo lado</strong> de la cabeza (trigémino)</li><li>Por debajo del tentorio → dolor referido al <strong>cuello y cuero cabelludo posterior</strong></li></ul><div class="dica-prova">🎯 Clínica: la cefalea de la meningitis es por irritación meníngea (estiramiento de la duramadre). La cefalea por punción lumbar es por pérdida de LCR → la duramadre se estira hacia abajo. Tratamiento: reposo + cafeína + blood patch.</div><div class="slide-ref">🪷 Slide 26, Clase 10</div>`},
+{title:"Hematoma Epidural — Caso Clínico",slideRef:"Slide 23, Clase 10",html:`<span class="aula-title">Hematoma Epidural — Arteria Meníngea Media</span><ul><li>Mecanismo: fractura temporal → lesión de la arteria meníngea media</li><li>Sangre entre hueso y duramadre → imagen LENTICULAR en TAC</li><li>Intervalo lúcido → deterioro progresivo</li><li>Urgencia quirúrgica: craniectomía descompresiva</li></ul><div class="dica-prova">🎯 Diferencia clave: Epidural = LENTICULAR (biconvexo), NO cruza suturas. Subdural = CÓNCAVO, puede cruzar suturas. Epidural = arterial (rápido). Subdural = venoso (más lento).</div><div class="slide-ref">🪷 Slide 23, Clase 10</div>`},
+{title:"Drenaje Final de los Senos",slideRef:"Slide 13, Clase 10",html:`<span class="aula-title">Drenaje en Yugulares Internas</span><ul><li>Todos los senos drenan finalmente en las <strong>venas yugulares internas</strong></li><li>El seno sigmoideo se continúa con la yugular interna</li><li>El grupo anteroinferior (cavernoso) → seno petroso → sigmoideo → yugular</li></ul><div class="dica-prova">🎯 Yugular INTERNA = retorno venoso del CEREBRO. Yugular EXTERNA = retorno de la cara y cuello superficial. La monitorización de la presión venosa yugular interna refleja la presión intracraneal.</div><div class="slide-ref">🪷 Slide 13, Clase 10</div>`},
+{title:"Trombosis del Seno Cavernoso",slideRef:"Slides 20-21, Clase 10",html:`<span class="aula-title">Seno Cavernoso — Clínica</span><ul><li>Grupo <strong>anteroinferior</strong></li><li>Contenido: carótida interna (dentro) + nervios III, IV, VI, V1 (paredes)</li><li>Trombosis → oftalmoplegia, proptosis, quemosis, dolor orbitario</li><li>Causa: infección de seno esfenoidal, etmoidal o facial</li></ul><div class="dica-prova">🎯 El seno cavernoso es único: tiene una ARTERIA (carótida interna) dentro de un SENO VENOSO. También recibe la vena oftálmica superior → infecciones faciales pueden causar trombosis del seno cavernoso (regla de los tercios).</div><div class="slide-ref">🪷 Slides 20-21, Clase 10</div>`},
+{title:"Vellosidades Aracnoideas — Reabsorción LCR",slideRef:"Slide 13, Clase 10",html:`<span class="aula-title">Vellosidades Aracnoideas</span><ul><li>Proyecciones de la aracnoides hacia los senos venosos</li><li>Principalmente hacia el <strong>seno sagital superior</strong></li><li>Función: reabsorber el LCR del espacio subaracnoideo</li><li>Alteración → hidrocefalia comunicante</li></ul><div class="dica-prova">🎯 Producción de LCR: plexos coroideos. Reabsorción: vellosidades aracnoideas (granulaciones de Paccioni) → seno sagital superior. Si falla la reabsorción → hidrocefalia comunicante (sin obstrucción).</div><div class="slide-ref">🪷 Slide 13, Clase 10</div>`},
+{title:"Orificio Espinoso",slideRef:"Slide 23, Clase 10",html:`<span class="aula-title">Foramen Espinoso — Arteria Meníngea Media</span><ul><li>Ubicado en el ala mayor del esfenoides</li><li>Por él entra la <strong>arteria meníngea media</strong> (y el nervio espinoso accesorio)</li><li>Referencia radiológica en fracturas temporales</li></ul><div class="dica-prova">🎯 Orificios del esfenoides: redondo (V2), oval (V3), espinoso (meníngea media). El foramen espinoso es el más posterior y lateral de los tres. Fractura temporal + sangrado meníngeo → buscar lesión de la meníngea media.</div><div class="slide-ref">🪷 Slide 23, Clase 10</div>`}
+];
+
+let current=0,answers=[],returnTab=null;
+const CE=['🎀','🫧','🪷','💉','🌸','✨'];
+function initAnswers(){answers=ALL_QUESTIONS.map(()=>({chosen:null,revealed:false,dontknow:false}))}
+function initBows(){
+  [{w:400,h:300,t:5,l:60,c:'rgba(244,114,182,0.12)',dur:'8s',delay:'0s'},{w:350,h:350,t:60,l:5,c:'rgba(167,139,250,0.1)',dur:'11s',delay:'2s'},{w:300,h:400,t:30,l:70,c:'rgba(251,113,133,0.08)',dur:'9s',delay:'1s'},{w:500,h:250,t:80,l:30,c:'rgba(196,181,253,0.09)',dur:'13s',delay:'3s'},{w:280,h:280,t:45,l:50,c:'rgba(244,114,182,0.07)',dur:'10s',delay:'4s'}].forEach(o=>{const d=document.createElement('div');d.className='orb';d.style.cssText=`width:${o.w}px;height:${o.h}px;top:${o.t}%;left:${o.l}%;background:${o.c};--dur:${o.dur};--delay:${o.delay};--op:1`;document.body.appendChild(d)});
+  ['🎀','🫧','🌸','✨','🪷','💉','🎀','🌸','✨','🫧','🪷','💉','🎀'].forEach((e,i)=>{const d=document.createElement('div');d.className='emoji-float';const sz=18+Math.floor(Math.random()*30);d.style.cssText=`top:${5+Math.random()*90}%;left:${2+Math.random()*96}%;--sz:${sz}px;--op:${0.08+Math.random()*0.12};--dur:${(12+Math.random()*10).toFixed(1)}s;--delay:${(Math.random()*6).toFixed(1)}s;--r0:${[-5,-15,8,-22,12,-5,18,-10,25,-8,15,-20,5][i]}deg;--r1:${[10,5,-12,15,-18,10,-5,20,-15,12,-8,25,-10][i]}deg;--r2:${[-5,20,-8,10,-10,15,8,-15,20,-5,18,-12,15][i]}deg`;d.textContent=e;document.body.appendChild(d)});
+  for(let i=0;i<9;i++){const d=document.createElementNS('http://www.w3.org/2000/svg','svg');d.setAttribute('width','14');d.setAttribute('height','14');d.setAttribute('viewBox','0 0 14 14');d.classList.add('sparkle-svg');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M7 0L8.2 5.8 14 7 8.2 8.2 7 14 5.8 8.2 0 7 5.8 5.8 7 0Z');p.setAttribute('fill','#f472b6');d.appendChild(p);d.style.cssText=`top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${(2+Math.random()*3).toFixed(1)}s;--delay:${(Math.random()*4).toFixed(1)}s;opacity:0`;document.body.appendChild(d)}
+  for(let i=0;i<10;i++){const d=document.createElement('div');d.className='diamond';d.style.cssText=`top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${(6+Math.random()*8).toFixed(1)}s;--delay:${(Math.random()*5).toFixed(1)}s`;document.body.appendChild(d)}
+}
+function fireParticles(btn,isCorrect,palette){
+  const p={correct:{colors:['#34d399','#6ee7b7'],n:16},wrong:{colors:['#f87171','#fca5a5'],n:10},white:{colors:['#fdf2f8','#fbb6ce'],n:10},pink:{colors:['#f472b6','#fb7185','#fbb6ce'],n:12},'tab-correct':{colors:['#f472b6','#34d399'],n:14},'tab-wrong':{colors:['#f87171','#fb7185'],n:14},'tab-learn':{colors:['#a78bfa','#f472b6'],n:14}}[palette]||{colors:['#fdf2f8'],n:10};
+  btn.style.setProperty('--gc',p.colors[0]);btn.style.animation='glowPulse 0.4s ease';setTimeout(()=>{btn.style.animation=''},500);
+  const rect=btn.getBoundingClientRect();
+  for(let i=0;i<p.n;i++){const el=document.createElement('div');const a=Math.random()*Math.PI*2;const dist=40+Math.random()*60;const dur=(0.5+Math.random()*0.5).toFixed(2)+'s';const color=p.colors[Math.floor(Math.random()*p.colors.length)];const sz=3+Math.random()*4;el.style.cssText=`position:fixed;left:${rect.left+Math.random()*rect.width}px;top:${rect.top+Math.random()*rect.height}px;width:${sz}px;height:${sz}px;border-radius:50%;background:${color};box-shadow:0 0 4px ${color};pointer-events:none;z-index:9999;--px:${Math.cos(a)*dist}px;--py:${Math.sin(a)*dist}px;animation:particleFly ${dur} ease forwards`;document.body.appendChild(el);setTimeout(()=>el.remove(),700)}
+}
+function startQuiz(){initAnswers();current=0;returnTab=null;showScreen('screenQuestion');renderQuestion()}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function renderQuestion(){
+  const q=ALL_QUESTIONS[current],a=answers[current];
+  document.getElementById('qCorner').textContent=CE[current%CE.length];
+  document.getElementById('progressLabel').textContent=`Pregunta ${current+1} de ${ALL_QUESTIONS.length}`;
+  document.getElementById('progressFill').style.width=((current+1)/ALL_QUESTIONS.length*100)+'%';
+  document.getElementById('badgeSection').textContent=q.seccion;
+  document.getElementById('badgeTema').textContent=q.tema;
+  document.getElementById('qCounter').textContent=`${current+1}/${ALL_QUESTIONS.length}`;
+  const vEl=document.getElementById('vinheta');
+  if(q.vinheta){vEl.textContent=q.vinheta;vEl.style.display='block'}else{vEl.style.display='none'}
+  document.getElementById('qText').textContent=q.text;
+  const optsEl=document.getElementById('options');optsEl.innerHTML='';
+  const letters=['A','B','C','D','E'];
+  q.options.forEach((opt,i)=>{const btn=document.createElement('button');btn.className='option-btn';btn.innerHTML=`<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;btn.onclick=()=>chooseOption(i,btn);optsEl.appendChild(btn)});
+  const expl=document.getElementById('explanation');expl.classList.remove('visible');expl.innerHTML='';
+  document.getElementById('feedbackDontknow').classList.remove('visible');
+  if(a.dontknow){markRevealed(q.answer);document.getElementById('feedbackDontknow').classList.add('visible');expl.innerHTML=q.explanation;expl.classList.add('visible');disableOptions()}
+  else if(a.chosen!==null){const btns=optsEl.querySelectorAll('.option-btn');if(a.chosen===q.answer){btns[a.chosen].classList.add('correct')}else{btns[a.chosen].classList.add('wrong');btns[q.answer].classList.add('correct')}expl.innerHTML=q.explanation;expl.classList.add('visible');disableOptions()}
+  else if(a.revealed){markRevealed(q.answer);expl.innerHTML=q.explanation;expl.classList.add('visible');disableOptions()}
+  updateReturnPill();
+}
+function updateReturnPill(){const pill=document.getElementById('returnPill');if(returnTab){document.getElementById('returnPillLabel').textContent={correct:'Aciertos',wrong:'Errores',learn:'Aprender'}[returnTab]||returnTab;pill.classList.add('visible')}else{pill.classList.remove('visible')}}
+function markRevealed(idx){const btns=document.getElementById('options').querySelectorAll('.option-btn');if(btns[idx])btns[idx].classList.add('revealed')}
+function disableOptions(){document.getElementById('options').querySelectorAll('.option-btn').forEach(b=>b.disabled=true)}
+function chooseOption(idx,btnEl){const q=ALL_QUESTIONS[current],a=answers[current];if(a.chosen!==null||a.revealed||a.dontknow)return;a.chosen=idx;const isCorrect=idx===q.answer;const btns=document.getElementById('options').querySelectorAll('.option-btn');disableOptions();if(isCorrect){btnEl.classList.add('correct');fireParticles(btnEl,true,'correct')}else{btnEl.classList.add('wrong');btns[q.answer].classList.add('correct');fireParticles(btnEl,false,'wrong');document.getElementById('questionCard').classList.add('card-shake');setTimeout(()=>document.getElementById('questionCard').classList.remove('card-shake'),400)}const expl=document.getElementById('explanation');expl.innerHTML=q.explanation;expl.classList.add('visible')}
+function revealAnswer(){const q=ALL_QUESTIONS[current],a=answers[current];if(a.chosen!==null||a.revealed||a.dontknow)return;a.revealed=true;markRevealed(q.answer);const expl=document.getElementById('explanation');expl.innerHTML=q.explanation;expl.classList.add('visible');disableOptions()}
+function dontKnow(){const q=ALL_QUESTIONS[current],a=answers[current];if(a.chosen!==null||a.revealed||a.dontknow)return;a.dontknow=true;markRevealed(q.answer);const expl=document.getElementById('explanation');expl.innerHTML=q.explanation;expl.classList.add('visible');disableOptions();document.getElementById('feedbackDontknow').classList.add('visible')}
+function resetQuestion(){answers[current]={chosen:null,revealed:false,dontknow:false};renderQuestion()}
+function prevQuestion(){if(current>0){current--;renderQuestion()}}
+function nextQuestion(){if(current<ALL_QUESTIONS.length-1){current++;renderQuestion()}else{showResults()}}
+function goToQuestion(idx,tab){returnTab=tab;current=idx;const a=answers[idx];if(a.chosen===null&&!a.dontknow&&!a.revealed)a.revealed=true;showScreen('screenQuestion');renderQuestion()}
+function backToResults(){const tab=returnTab;returnTab=null;showScreen('screenResults');if(tab)showTab(tab,document.getElementById('tabCard'+tab.charAt(0).toUpperCase()+tab.slice(1)))}
+function showResults(){
+  const correct=answers.filter((a,i)=>a.chosen===ALL_QUESTIONS[i].answer).length;
+  const wrong=answers.filter((a,i)=>a.chosen!==null&&a.chosen!==ALL_QUESTIONS[i].answer).length;
+  const learn=answers.filter(a=>a.dontknow).length;
+  const pct=Math.round(correct/ALL_QUESTIONS.length*100);
+  document.getElementById('countCorrect').textContent=correct;
+  document.getElementById('countWrong').textContent=wrong;
+  document.getElementById('countLearn').textContent=learn;
+  document.getElementById('ringPct').textContent=pct+'%';
+  setTimeout(()=>document.getElementById('ringCircle').style.strokeDashoffset=364.4-(pct/100)*364.4,100);
+  const emoji=pct>=80?'✨':pct>=60?'🌸':'📖';
+  const title=pct>=80?'¡Excelente!':pct>=60?'¡Buen trabajo!':'¡A estudiar más!';
+  document.getElementById('resEmoji').textContent=emoji;
+  document.getElementById('resTitle').textContent=title;
+  document.getElementById('resSub').textContent=`Acertaste ${correct} de ${ALL_QUESTIONS.length} preguntas (${pct}%)`;
+  document.getElementById('resCorner').textContent=CE[Math.floor(Math.random()*CE.length)];
+  buildTabList('listCorrect','correct');buildTabList('listWrong','wrong');buildLearnList();
+  ['tabCorrect','tabWrong','tabLearn'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  ['tabCardCorrect','tabCardWrong','tabCardLearn'].forEach(id=>document.getElementById(id).classList.remove('active-tab'));
+  showScreen('screenResults');
+}
+function buildTabList(containerId,type){
+  const el=document.getElementById(containerId);el.innerHTML='';
+  ALL_QUESTIONS.forEach((q,i)=>{
+    const a=answers[i];
+    if(type==='correct'&&a.chosen!==q.answer)return;
+    if(type==='wrong'&&(a.chosen===null||a.chosen===q.answer))return;
+    const letters=['A','B','C','D','E'];
+    const isCorrect=a.chosen===q.answer;
+    const item=document.createElement('div');item.className='q-item';item.id=`item-${type}-${i}`;
+    const vH=q.vinheta?`<div class="q-vinheta">${q.vinheta}</div>`:'';
+    const chosenLabel=a.chosen!==null?`${letters[a.chosen]}: ${q.options[a.chosen]}`:'—';
+    item.innerHTML=`<div class="q-item-header" onclick="toggleItem('${type}',${i})"><span class="q-item-num">P${i+1}</span><span class="q-item-text">${q.text.substring(0,80)}${q.text.length>80?'…':''}</span><span class="q-item-chevron">▾</span></div><div class="q-item-body">${vH}<span class="chip ${isCorrect?'chip-green':'chip-red'}">Tu resp: ${chosenLabel}</span><span class="chip chip-green" style="margin-left:6px">Correcta: ${letters[q.answer]}: ${q.options[q.answer]}</span><div class="q-expl">${q.explanation}</div><button class="btn btn-ghost" style="margin-top:8px;font-size:0.8rem" onclick="fireParticles(this,false,'white');goToQuestion(${i},'${type}')">↩ Ir a esta pregunta</button></div>`;
+    el.appendChild(item);
+  });
+  if(!el.children.length)el.innerHTML='<p style="color:var(--muted);font-size:0.85rem;padding:12px 0">Sin preguntas aquí.</p>';
+}
+function buildLearnList(){
+  const el=document.getElementById('listLearn');el.innerHTML='';
+  const learn=answers.filter(a=>a.dontknow);
+  if(!learn.length){el.innerHTML='<p style="color:var(--muted);font-size:0.85rem;padding:12px 0">¡Ninguna marcada para aprender! 🎉</p>';return}
+  el.innerHTML=`<p style="color:var(--muted);font-size:0.84rem;margin-bottom:12px">${learn.length} pregunta(s) para aprender:</p>`;
+  const letters=['A','B','C','D','E'];
+  answers.forEach((a,i)=>{
+    if(!a.dontknow)return;
+    const q=ALL_QUESTIONS[i],lesson=LESSONS[i];
+    const item=document.createElement('div');item.className='q-item';item.id=`item-learn-${i}`;
+    const vH=q.vinheta?`<div class="q-vinheta">${q.vinheta}</div>`:'';
+    item.innerHTML=`<div class="q-item-header" onclick="toggleItem('learn',${i})"><span class="q-item-num">P${i+1}</span><span class="q-item-text">${q.text.substring(0,80)}${q.text.length>80?'…':''}</span><span class="q-item-chevron">▾</span></div><div class="q-item-body">${vH}<span class="chip chip-green">✓ Correcta: ${letters[q.answer]}: ${q.options[q.answer]}</span><div class="learn-aula">${lesson.html}</div><div class="slide-ref" style="margin:6px 0 10px">🪷 ${lesson.slideRef}</div><button class="btn btn-ghost" style="font-size:0.8rem;border-color:rgba(167,139,250,0.4);color:var(--light-purple)" onclick="fireParticles(this,false,'white');goToQuestion(${i},'learn')">↩ Ir a la pregunta</button></div>`;
+    el.appendChild(item);
+  });
+}
+function toggleItem(type,idx){const item=document.getElementById(`item-${type}-${idx}`);if(item)item.classList.toggle('open')}
+function showTab(tab,cardEl){
+  ['tabCorrect','tabWrong','tabLearn'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  ['tabCardCorrect','tabCardWrong','tabCardLearn'].forEach(id=>document.getElementById(id).classList.remove('active-tab'));
+  document.getElementById({correct:'tabCorrect',wrong:'tabWrong',learn:'tabLearn'}[tab]).classList.add('active');
+  document.getElementById({correct:'tabCardCorrect',wrong:'tabCardWrong',learn:'tabCardLearn'}[tab]).classList.add('active-tab');
+  if(cardEl)fireParticles(cardEl,false,{'correct':'tab-correct','wrong':'tab-wrong','learn':'tab-learn'}[tab]);
+}
+function resetAll(){initAnswers();current=0;returnTab=null;['tabCorrect','tabWrong','tabLearn'].forEach(id=>document.getElementById(id).classList.remove('active'));['tabCardCorrect','tabCardWrong','tabCardLearn'].forEach(id=>document.getElementById(id).classList.remove('active-tab'));showScreen('screenStart')}
+initBows();initAnswers();
+</script>
+</body>
+</html>
